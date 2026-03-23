@@ -1,6 +1,11 @@
 #ifndef THREADPOOL_HPP
 #define THREADPOOL_HPP
 
+/**
+ * @file ThreadPool.hpp
+ * @brief Basic fixed-size thread pool for asynchronous task execution.
+ */
+
 #include <thread>
 #include <queue>
 #include <mutex>
@@ -10,6 +15,10 @@
 #include <functional>
 #include <future>
 
+/**
+ * @class ThreadPool
+ * @brief Schedules callable tasks across worker threads.
+ */
 class ThreadPool {
 private:
     std::vector<std::thread> workers;
@@ -21,31 +30,37 @@ private:
     bool stop;
     int poolSize;
 
-    // Worker thread function
+    /** @brief Main loop executed by each worker thread. */
     void workerLoop();
 
 public:
-    // Constructor and destructor
+    /** @brief Construct a thread pool with @p numThreads workers. */
     explicit ThreadPool(int numThreads = 4);
+    /** @brief Shutdown pool and join all worker threads. */
     ~ThreadPool();
 
-    // Task enqueueing
+    /**
+     * @brief Enqueue a callable and return a future for its result.
+     */
     template<class F, class... Args>
     auto enqueue(F&& f, Args&&... args) 
         -> std::future<typename std::result_of<F(Args...)>::type>;
 
-    // Thread pool management
+    /** @brief Stop the pool and join all workers. */
     void shutdown();
+    /** @brief Resize the pool target worker count. */
     void resize(int newSize);
+    /** @brief Get configured worker count. */
     int getThreadCount() const;
+    /** @brief Get number of queued tasks. */
     int getQueueSize() const; 
+    /** @brief Block until the queue becomes empty. */
     void waitAll();
 
-    // Utility
+    /** @brief Print pool runtime statistics. */
     void printStats() const;
 };
 
-// Template implementation
 template<class F, class... Args>
 auto ThreadPool::enqueue(F&& f, Args&&... args) 
     -> std::future<typename std::result_of<F(Args...)>::type>

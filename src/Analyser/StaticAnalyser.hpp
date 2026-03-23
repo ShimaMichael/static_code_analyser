@@ -1,6 +1,11 @@
 #ifndef STATICANALYSER_HPP
 #define STATICANALYSER_HPP
 
+/**
+ * @file StaticAnalyser.hpp
+ * @brief Main orchestration class for project-wide static analysis runs.
+ */
+
 #include <memory>
 #include <vector>
 #include <string>
@@ -17,8 +22,15 @@
 #include "../Tokens/Tokeniser.hpp"
 #include "../AST/ASTParser.hpp"
 
+/**
+ * @class StaticAnalyser
+ * @brief Coordinates parsing, rule execution, caching, threading, and reporting.
+ */
 class StaticAnalyser {
 public:
+    /**
+     * @brief Aggregated profiling counters across analyzed files.
+     */
     struct ProfilingStats {
         long long totalAnalysisMs = 0;
         long long fileLoadMs = 0;
@@ -48,52 +60,71 @@ private:
     mutable std::mutex profilingMutex;
     ProfilingStats profilingStats;
 
-    // Helper methods
+    /** @brief Analyze one file on current thread. */
     std::vector<std::shared_ptr<Violation>> analyzeFileSingleThreaded(
         const std::shared_ptr<SourceFile>& file);
+    /** @brief Analyze one file through thread pool workflow. */
     std::vector<std::shared_ptr<Violation>> analyzeFileMultiThreaded(
         const std::shared_ptr<SourceFile>& file);
 
 public:
+    /** @brief Construct analyzer bound to a project. */
     StaticAnalyser(std::shared_ptr<Project> project, bool useMultiThreading = true);
+    /** @brief Destroy analyzer and release runtime resources. */
     ~StaticAnalyser();
 
-    // Configuration
+    /** @brief Attach configuration manager and propagate it to project. */
     void setConfigManager(std::shared_ptr<ConfigManager> config);
+    /** @brief Set worker thread count. */
     void setThreadCount(int numThreads);
+    /** @brief Enable or disable multithreaded mode. */
     void enableMultiThreading(bool enabled);
+    /** @brief Enable or disable in-memory cache use. */
     void setCacheEnabled(bool enabled);
+    /** @brief Enable or disable stage profiling. */
     void setProfilingEnabled(bool enabled);
+    /** @brief Check whether profiling is enabled. */
     bool isProfilingEnabled() const;
+    /** @brief Snapshot profiling counters. */
     ProfilingStats getProfilingStats() const;
 
-    // Rule management
+    /** @brief Register a single rule. */
     void registerRule(std::shared_ptr<Rule> rule);
+    /** @brief Register multiple rules. */
     void registerRules(const std::vector<std::shared_ptr<Rule>>& rulesToRegister);
+    /** @brief Get registered rules. */
     std::vector<std::shared_ptr<Rule>> getRules() const;
 
-    // Analysis execution
+    /** @brief Run analysis with all registered rules. */
     std::shared_ptr<AnalysisReport> runAnalysis();
+    /** @brief Run analysis with explicit rule set. */
     std::shared_ptr<AnalysisReport> runAnalysis(const std::vector<std::shared_ptr<Rule>>& rulesToUse);
 
-    // File analysis
+    /** @brief Analyze one file using current runtime mode. */
     std::vector<std::shared_ptr<Violation>> analyzeFile(
         const std::shared_ptr<SourceFile>& file);
 
-    // Report generation
+    /** @brief Generate persisted output from a completed report. */
     void generateReport(const std::shared_ptr<AnalysisReport>& report);
 
-    // Getters
+    /** @brief Get bound project. */
     std::shared_ptr<Project> getProject() const;
+    /** @brief Get rule manager. */
     std::shared_ptr<RuleManager> getRuleManager() const;
+    /** @brief Get cache manager. */
     std::shared_ptr<CacheManager> getCacheManager() const;
+    /** @brief Get report manager. */
     std::shared_ptr<ReportManager> getReportManager() const;
+    /** @brief Get thread pool. */
     std::shared_ptr<ThreadPool> getThreadPool() const;
+    /** @brief Check whether multithreaded mode is enabled. */
     bool isMultiThreaded() const;
+    /** @brief Get configured thread count. */
     int getThreadCount() const;
 
-    // Utility
+    /** @brief Print analyzer runtime stats to stdout. */
     void printStats() const;
+    /** @brief Get compact string representation. */
     std::string toString() const;
 };
 
