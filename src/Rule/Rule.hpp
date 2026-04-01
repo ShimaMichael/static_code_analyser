@@ -2,8 +2,7 @@
 #define RULE_HPP
 
 /**
- * @file Rule.hpp
- * @brief Base rule contract and shared enum definitions.
+ * Base rule contract and shared enum definitions.
  */
 
 #include <string>
@@ -16,7 +15,9 @@
 class AnalysisContext;
 class ViolationSink;
 
-/** @brief Classification for reported issue domain. */
+/**
+ * Classification for reported issue domain.
+ */
 enum class ViolationType {
     STYLE,
     PERFORMANCE,
@@ -26,7 +27,9 @@ enum class ViolationType {
     DOCUMENTATION
 };
 
-/** @brief Supported source language selector for rules. */
+/**
+ * Supported source language selector for rules.
+ */
 enum class LanguageType {
     PYTHON,
     JAVA,
@@ -37,8 +40,7 @@ enum class LanguageType {
 };
 
 /**
- * @class Rule
- * @brief Abstract base for all static analysis rules.
+ * Abstract base for all static analysis rules.
  */
 class Rule : public std::enable_shared_from_this<Rule> {
 private:
@@ -51,32 +53,73 @@ private:
     LanguageType appliesToLanguage;
 
 public:
-    /** @brief Construct rule with metadata and defaults. */
+    /**
+     * Construct rule with metadata and defaults.
+     * @param id Unique rule id.
+     * @param name Human-readable rule name.
+     * @param description Rule description.
+     * @param category Rule category.
+     * @param severity Default severity level.
+     * @param violationType Violation domain type.
+     * @param appliesToLanguage Target language selector.
+     */
     Rule(const std::string& id, const std::string& name,
          const std::string& description, const std::string& category,
          SeverityLevel severity, ViolationType violationType,
          LanguageType appliesToLanguage);
-    
-    /** @brief Destroy rule instance. */
+
+    /**
+     * Destroy rule instance.
+     */
     virtual ~Rule();
 
-    /** @brief Get unique rule identifier. */
+    /**
+     * Get unique rule identifier.
+     * @return Rule id.
+     */
     std::string getId() const;
-    /** @brief Get human-readable rule name. */
+
+    /**
+     * Get human-readable rule name.
+     * @return Rule name.
+     */
     std::string getName() const;
-    /** @brief Get rule description. */
+
+    /**
+     * Get rule description.
+     * @return Description text.
+     */
     std::string getDescription() const;
-    /** @brief Get rule category label. */
+
+    /**
+     * Get rule category label.
+     * @return Category string.
+     */
     std::string getCategory() const;
-    /** @brief Get default severity. */
+
+    /**
+     * Get default severity.
+     * @return Severity enum.
+     */
     SeverityLevel getSeverity() const;
-    /** @brief Get violation type domain. */
+
+    /**
+     * Get violation type domain.
+     * @return Violation type.
+     */
     ViolationType getViolationType() const;
-    /** @brief Get language this rule applies to. */
+
+    /**
+     * Get language this rule applies to.
+     * @return Language selector.
+     */
     LanguageType getAppliesToLanguage() const;
 
     /**
-     * @brief Legacy evaluation entrypoint used by existing rules.
+     * Legacy evaluation entrypoint used by existing rules.
+     * @param ast AST root for file.
+     * @param tokens Token stream for file.
+     * @param sourceFile File metadata and content.
      * @return Violations produced by the rule.
      */
     virtual std::vector<std::shared_ptr<Violation>> evaluate(
@@ -85,12 +128,17 @@ public:
         const std::shared_ptr<SourceFile>& sourceFile) = 0;
 
     /**
-     * @brief Preferred execution entrypoint with shared context/sink.
+     * Preferred execution entrypoint with shared context/sink.
+     * @param context Shared analysis context.
+     * @param sink Deduplicating sink for emitted violations.
      */
     virtual void run(const AnalysisContext& context, ViolationSink& sink);
 
-    /** @brief Get compact string form for logging/debugging. */
+    /**
+     * Get compact string form for logging/debugging.
+     * @return Formatted rule description.
+     */
     virtual std::string toString() const;
 };
 
-#endif // RULE_HPP
+#endif

@@ -2,8 +2,7 @@
 #define THREADPOOL_HPP
 
 /**
- * @file ThreadPool.hpp
- * @brief Basic fixed-size thread pool for asynchronous task execution.
+ * Basic fixed-size thread pool for asynchronous task execution.
  */
 
 #include <thread>
@@ -16,8 +15,7 @@
 #include <future>
 
 /**
- * @class ThreadPool
- * @brief Schedules callable tasks across worker threads.
+ * Schedules callable tasks across worker threads.
  */
 class ThreadPool {
 private:
@@ -30,34 +28,56 @@ private:
     bool stop;
     int poolSize;
 
-    /** @brief Main loop executed by each worker thread. */
+    /**
+     * Main loop executed by each worker thread.
+     */
     void workerLoop();
 
 public:
-    /** @brief Construct a thread pool with @p numThreads workers. */
+    /**
+     * Construct a thread pool with a worker count.
+     * @param numThreads Number of worker threads to spawn.
+     */
     explicit ThreadPool(int numThreads = 4);
-    /** @brief Shutdown pool and join all worker threads. */
+    /**
+     * Shutdown pool and join all worker threads.
+     */
     ~ThreadPool();
 
     /**
-     * @brief Enqueue a callable and return a future for its result.
+     * Enqueue a callable and return a future for its result.
      */
     template<class F, class... Args>
     auto enqueue(F&& f, Args&&... args) 
         -> std::future<typename std::result_of<F(Args...)>::type>;
 
-    /** @brief Stop the pool and join all workers. */
+    /**
+     * Stop the pool and join all workers.
+     */
     void shutdown();
-    /** @brief Resize the pool target worker count. */
+    /**
+     * Resize the pool target worker count.
+     * @param newSize New target size.
+     */
     void resize(int newSize);
-    /** @brief Get configured worker count. */
+    /**
+     * Get configured worker count.
+     * @return Worker count.
+     */
     int getThreadCount() const;
-    /** @brief Get number of queued tasks. */
+    /**
+     * Get number of queued tasks.
+     * @return Queue size.
+     */
     int getQueueSize() const; 
-    /** @brief Block until the queue becomes empty. */
+    /**
+     * Block until the queue becomes empty.
+     */
     void waitAll();
 
-    /** @brief Print pool runtime statistics. */
+    /**
+     * Print pool runtime statistics.
+     */
     void printStats() const;
 };
 
@@ -85,4 +105,4 @@ auto ThreadPool::enqueue(F&& f, Args&&... args)
     return res;
 }
 
-#endif // THREADPOOL_HPP
+#endif

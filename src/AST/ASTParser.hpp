@@ -2,8 +2,7 @@
 #define ASTPARSER_HPP
 
 /**
- * @file ASTParser.hpp
- * @brief Lightweight parser that constructs an AST from token streams.
+ * Lightweight parser that constructs an AST from token streams.
  */
 
 #include <vector>
@@ -13,61 +12,115 @@
 #include "../AST/ASTNode.hpp"
 
 /**
- * @class ASTParser
- * @brief Stateful token parser for generating AST roots.
+ * Stateful token parser for generating AST roots.
  */
 class ASTParser {
 private:
     std::vector<std::shared_ptr<Token>> tokens;
     size_t currentPos;
 
-    /** @brief Get current token or null at end. */
+    /**
+     * Get current token or null at end.
+     * @return Current token.
+     */
     std::shared_ptr<Token> current() const;
-    /** @brief Peek ahead by @p offset tokens. */
+    /**
+     * Peek ahead by an offset.
+     * @param offset Lookahead distance.
+     * @return Peeked token or null.
+     */
     std::shared_ptr<Token> peek(int offset = 1) const;
-    /** @brief Advance parser cursor and return previous current token. */
+    /**
+     * Advance parser cursor and return previous current token.
+     * @return Token consumed by advancing.
+     */
     std::shared_ptr<Token> advance();
-    /** @brief Match and consume token type if current token has that type. */
+    /**
+     * Match and consume token type if current token has that type.
+     * @param type Token type to match.
+     * @return True if matched and consumed.
+     */
     bool match(TokenType type);
-    /** @brief Check current token type without consuming. */
+    /**
+     * Check current token type without consuming.
+     * @param type Token type to check.
+     * @return True if current token matches.
+     */
     bool check(TokenType type) const;
-    /** @brief Consume expected token type or throw parse error. */
+    /**
+     * Consume expected token type or throw parse error.
+     * @param type Expected token type.
+     * @param message Error message on mismatch.
+     */
     void consume(TokenType type, const std::string& message);
 
-    /** @brief Parse whole program root. */
+    /**
+     * Parse whole program root.
+     * @return Root node.
+     */
     std::shared_ptr<ASTNode> parseProgram();
-    /** @brief Parse a generic statement node. */
+    /**
+     * Parse a generic statement node.
+     * @return Statement node.
+     */
     std::shared_ptr<ASTNode> parseStatement();
-    /** @brief Parse a block delimited by braces. */
+    /**
+     * Parse a block delimited by braces.
+     * @return Block node.
+     */
     std::shared_ptr<ASTNode> parseBlock();
-    /** @brief Parse function definition structure. */
+    /**
+     * Parse function definition structure.
+     * @return Function definition node.
+     */
     std::shared_ptr<ASTNode> parseFunctionDef();
-    /** @brief Parse class definition structure. */
+    /**
+     * Parse class definition structure.
+     * @return Class definition node.
+     */
     std::shared_ptr<ASTNode> parseClassDef();
-    /** @brief Parse expression placeholder node. */
+    /**
+     * Parse expression placeholder node.
+     * @return Expression node.
+     */
     std::shared_ptr<ASTNode> parseExpression();
-    /** @brief Parse declaration placeholder node. */
+    /**
+     * Parse declaration placeholder node.
+     * @return Declaration node.
+     */
     std::shared_ptr<ASTNode> parseDeclaration();
 
 public:
-    /** @brief Construct parser with empty state. */
+    /**
+     * Construct parser with empty state.
+     */
     ASTParser();
-    /** @brief Destroy parser. */
+    /**
+     * Destroy parser.
+     */
     ~ASTParser();
 
     /**
-     * @brief Parse token list into AST.
+     * Parse token list into AST.
      * @param tokenList Input token sequence.
      * @return AST root node or null on empty input.
      */
     std::shared_ptr<ASTNode> parse(const std::vector<std::shared_ptr<Token>>& tokenList);
 
-    /** @brief Reset parser state and clear token storage. */
+    /**
+     * Reset parser state and clear token storage.
+     */
     void reset();
-    /** @brief Check whether cursor reached end of token list. */
+    /**
+     * Check whether cursor reached end of token list.
+     * @return True if parser is at end.
+     */
     bool isAtEnd() const;
-    /** @brief Get current cursor position. */
+    /**
+     * Get current cursor position.
+     * @return Parser cursor index.
+     */
     int getPosition() const;
 };
 
-#endif // ASTPARSER_HPP
+#endif

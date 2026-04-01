@@ -2,15 +2,16 @@
 #define ASTNODE_HPP
 
 /**
- * @file ASTNode.hpp
- * @brief AST node definitions for lightweight structural parsing.
+ * AST node definitions for lightweight structural parsing.
  */
 
 #include <string>
 #include <vector>
 #include <memory>
 
-/** @brief Node categories used by the lightweight parser. */
+/**
+ * Node categories used by the lightweight parser.
+ */
 enum class NodeType {
     PROGRAM,
     FUNCTION_DEF,
@@ -24,8 +25,7 @@ enum class NodeType {
 };
 
 /**
- * @class ASTNode
- * @brief Tree node used to represent parsed source structure.
+ * Tree node used to represent parsed source structure.
  */
 class ASTNode : public std::enable_shared_from_this<ASTNode> {
 private:
@@ -38,42 +38,93 @@ private:
     std::shared_ptr<ASTNode> parent;
 
 public:
-    /** @brief Construct a node with location metadata. */
+    /**
+     * Construct a node with location metadata.
+     * @param type Node category.
+     * @param name Node label.
+     * @param line Source line.
+     * @param column Source column.
+     */
     ASTNode(NodeType type, const std::string& name, int line, int column);
-    /** @brief Destroy the node. */
+    /**
+     * Destroy the node.
+     */
     ~ASTNode();
 
-    /** @brief Get node type. */
+    /**
+     * Get node type.
+     * @return Node type.
+     */
     NodeType getType() const;
-    /** @brief Get node name label. */
+    /**
+     * Get node name label.
+     * @return Node name.
+     */
     std::string getName() const;
-    /** @brief Get source line for this node. */
+    /**
+     * Get source line for this node.
+     * @return 1-based line.
+     */
     int getLine() const;
-    /** @brief Get source column for this node. */
+    /**
+     * Get source column for this node.
+     * @return 1-based column.
+     */
     int getColumn() const;
-    /** @brief Get free-form node content payload. */
+    /**
+     * Get free-form node content payload.
+     * @return Content string.
+     */
     std::string getContent() const;
-    /** @brief Get parent node, if any. */
+    /**
+     * Get parent node, if any.
+     * @return Parent node or null.
+     */
     std::shared_ptr<ASTNode> getParent() const;
-    /** @brief Get child nodes. */
+    /**
+     * Get child nodes.
+     * @return Immutable child list.
+     */
     const std::vector<std::shared_ptr<ASTNode>>& getChildren() const;
 
-    /** @brief Set node content payload. */
+    /**
+     * Set node content payload.
+     * @param content Node content text.
+     */
     void setContent(const std::string& content);
-    /** @brief Set parent node reference. */
+    /**
+     * Set parent node reference.
+     * @param parent Parent node.
+     */
     void setParent(std::shared_ptr<ASTNode> parent);
 
-    /** @brief Append a child node and set its parent. */
+    /**
+     * Append a child node and set its parent.
+     * @param child Child node to append.
+     */
     void addChild(std::shared_ptr<ASTNode> child);
-    /** @brief Get child count. */
+    /**
+     * Get child count.
+     * @return Number of child nodes.
+     */
     int getChildCount() const;
-    /** @brief Get child by index or null if out of range. */
+    /**
+     * Get child by index or null if out of range.
+     * @param index Child index.
+     * @return Child node or null.
+     */
     std::shared_ptr<ASTNode> getChild(int index) const;
 
-    /** @brief Get printable description of the node. */
+    /**
+     * Get printable description of the node.
+     * @return Formatted node string.
+     */
     std::string toString() const;
-    /** @brief Get depth from root (root depth is zero). */
+    /**
+     * Get depth from root (root depth is zero).
+     * @return Node depth.
+     */
     int getDepth() const;
 };
 
-#endif // ASTNODE_HPP
+#endif

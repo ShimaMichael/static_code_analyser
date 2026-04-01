@@ -128,4 +128,4 @@ public:
     std::string toString() const;
 };
 
-#endif // STATICANALYSER_HPP
+#endif

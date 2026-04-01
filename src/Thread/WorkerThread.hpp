@@ -2,8 +2,7 @@
 #define WORKERTHREAD_HPP
 
 /**
- * @file WorkerThread.hpp
- * @brief Worker wrapper that analyzes a single source file.
+ * Worker wrapper that analyzes a single source file.
  */
 
 #include <thread>
@@ -20,8 +19,7 @@ class RuleManager;
 class CacheManager;
 
 /**
- * @class WorkerThread
- * @brief Encapsulates file analysis dependencies used by a thread-pool task.
+ * Encapsulates file analysis dependencies used by a thread-pool task.
  */
 class WorkerThread {
 private:
@@ -33,7 +31,12 @@ private:
 
 public:
     /**
-     * @brief Construct a worker with shared analysis components.
+     * Construct a worker with shared analysis components.
+     * @param id Numeric worker identifier.
+     * @param tokeniser Shared tokenizer dependency.
+     * @param parser Shared parser dependency.
+     * @param ruleManager Shared rule manager dependency.
+     * @param cacheManager Shared cache manager dependency.
      */
     WorkerThread(int id,
                  std::shared_ptr<Tokeniser> tokeniser,
@@ -41,31 +44,49 @@ public:
                  std::shared_ptr<RuleManager> ruleManager,
                  std::shared_ptr<CacheManager> cacheManager);
     /**
-     * @brief Destroy the worker.
+     * Destroy the worker.
      */
     ~WorkerThread();
 
     /**
-     * @brief Analyze one source file and return discovered violations.
+     * Analyze one source file and return discovered violations.
      * @param sourceFile Input source file.
      * @return Violations found for the file.
      */
     std::vector<std::shared_ptr<Violation>> analyzeFile(
         const std::shared_ptr<SourceFile>& sourceFile);
 
-    /** @brief Get numeric worker identifier. */
+    /**
+     * Get numeric worker identifier.
+     * @return Worker id.
+     */
     int getThreadId() const;
-    /** @brief Get tokenizer dependency. */
+    /**
+     * Get tokenizer dependency.
+     * @return Shared tokenizer.
+     */
     std::shared_ptr<Tokeniser> getTokeniser() const;
-    /** @brief Get parser dependency. */
+    /**
+     * Get parser dependency.
+     * @return Shared parser.
+     */
     std::shared_ptr<ASTParser> getParser() const;
-    /** @brief Get rule manager dependency. */
+    /**
+     * Get rule manager dependency.
+     * @return Shared rule manager.
+     */
     std::shared_ptr<RuleManager> getRuleManager() const;
-    /** @brief Get cache manager dependency. */
+    /**
+     * Get cache manager dependency.
+     * @return Shared cache manager.
+     */
     std::shared_ptr<CacheManager> getCacheManager() const;
 
-    /** @brief Get a human-readable worker description. */
+    /**
+     * Get a human-readable worker description.
+     * @return Worker description string.
+     */
     std::string toString() const;
 };
 
-#endif // WORKERTHREAD_HPP
+#endif

@@ -2,15 +2,16 @@
 #define VIOLATION_HPP
 
 /**
- * @file Violation.hpp
- * @brief Violation data model emitted by rule execution.
+ * Violation data model emitted by rule execution.
  */
 
 #include <string>
 #include <memory>
 #include "../source/SourceFile.hpp"
 
-/** @brief Severity scale used for violations. */
+/**
+ * Severity scale used for violations.
+ */
 enum class SeverityLevel {
     INFO,
     WARNING,
@@ -21,8 +22,7 @@ enum class SeverityLevel {
 class Rule;
 
 /**
- * @class Violation
- * @brief Represents one rule finding at a concrete file location.
+ * Represents one rule finding at a concrete file location.
  */
 class Violation {
 private:
@@ -36,34 +36,84 @@ private:
     std::string timestamp;
 
 public:
-    /** @brief Construct violation object. */
+    /**
+     * Construct violation object.
+     * @param id Violation identifier.
+     * @param rule Triggering rule.
+     * @param file Source file.
+     * @param line 1-based source line.
+     * @param column 1-based source column.
+     * @param message Human-readable message.
+     * @param severity Severity level.
+     */
     Violation(const std::string& id, std::shared_ptr<Rule> rule,
               std::shared_ptr<SourceFile> file, int line, int column,
               const std::string& message, SeverityLevel severity);
-    /** @brief Destroy violation object. */
+
+    /**
+     * Destroy violation object.
+     */
     ~Violation();
 
-    /** @brief Get violation identifier. */
+    /**
+     * Get violation identifier.
+     * @return Violation id.
+     */
     std::string getId() const;
-    /** @brief Get triggering rule. */
+
+    /**
+     * Get triggering rule.
+     * @return Rule pointer.
+     */
     std::shared_ptr<Rule> getRule() const;
-    /** @brief Get file where violation occurred. */
+
+    /**
+     * Get file where violation occurred.
+     * @return Source file pointer.
+     */
     std::shared_ptr<SourceFile> getFile() const;
-    /** @brief Get 1-based line number. */
+
+    /**
+     * Get 1-based line number.
+     * @return Line number.
+     */
     int getLine() const;
-    /** @brief Get 1-based column number. */
+
+    /**
+     * Get 1-based column number.
+     * @return Column number.
+     */
     int getColumn() const;
-    /** @brief Get human-readable message. */
+
+    /**
+     * Get human-readable message.
+     * @return Violation message.
+     */
     std::string getMessage() const;
-    /** @brief Get severity enum value. */
+
+    /**
+     * Get severity enum value.
+     * @return Severity value.
+     */
     SeverityLevel getSeverity() const;
-    /** @brief Get creation timestamp string. */
+
+    /**
+     * Get creation timestamp string.
+     * @return Timestamp value.
+     */
     std::string getTimestamp() const;
 
-    /** @brief Get formatted one-line description. */
+    /**
+     * Get formatted one-line description.
+     * @return Display string.
+     */
     std::string toString() const;
-    /** @brief Get severity label string. */
+
+    /**
+     * Get severity label string.
+     * @return Severity text.
+     */
     std::string getSeverityString() const;
 };
 
-#endif // VIOLATION_HPP
+#endif
