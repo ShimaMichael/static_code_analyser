@@ -14,9 +14,9 @@
 #include "Rule/Rule.hpp"
 #include "source/SourceFile.hpp"
 
-// =============================================================================
-//  Helpers
-// =============================================================================
+
+
+
 
 static std::vector<std::string_view> splitLines(const std::string& content) {
     std::vector<std::string_view> lines;
@@ -31,9 +31,9 @@ static std::vector<std::string_view> splitLines(const std::string& content) {
     return lines;
 }
 
-// =============================================================================
-//  Rule 1: Line Length
-// =============================================================================
+
+
+
 class LineLengthRule : public Rule {
     int maxLen_;
 public:
@@ -66,9 +66,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 2: Trailing Whitespace
-// =============================================================================
+
+
+
 class TrailingWhitespaceRule : public Rule {
 public:
     TrailingWhitespaceRule()
@@ -98,9 +98,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 3: Tab Indentation
-// =============================================================================
+
+
+
 class TabIndentationRule : public Rule {
 public:
     TabIndentationRule()
@@ -123,16 +123,16 @@ public:
                     i + 1, 1,
                     "Line starts with a tab — use spaces for indentation",
                     SeverityLevel::WARNING));
-                break; // one per file is sufficient signal
+                break;
             }
         }
         return violations;
     }
 };
 
-// =============================================================================
-//  Rule 4: Magic Numbers
-// =============================================================================
+
+
+
 class MagicNumberRule : public Rule {
     static const std::unordered_set<std::string> kAllowed;
 public:
@@ -166,9 +166,9 @@ public:
 };
 const std::unordered_set<std::string> MagicNumberRule::kAllowed = {"0", "1", "-1"};
 
-// =============================================================================
-//  Rule 5: Naming Convention (SCREAMING_SNAKE_CASE)
-// =============================================================================
+
+
+
 class NamingConventionRule : public Rule {
 public:
     NamingConventionRule()
@@ -211,9 +211,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 6: Use nullptr, not NULL
-// =============================================================================
+
+
+
 class NullptrRule : public Rule {
 public:
     NullptrRule()
@@ -241,9 +241,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 7: C-Style Cast
-// =============================================================================
+
+
+
 class CCastRule : public Rule {
 public:
     CCastRule()
@@ -280,9 +280,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 8: Missing const on Reference Parameters
-// =============================================================================
+
+
+
 class ConstRefRule : public Rule {
 public:
     ConstRefRule()
@@ -316,9 +316,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 9: Missing Header Guard / #pragma once
-// =============================================================================
+
+
+
 class HeaderGuardRule : public Rule {
 public:
     HeaderGuardRule()
@@ -355,9 +355,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 10: Cyclomatic Complexity
-// =============================================================================
+
+
+
 class FunctionComplexityRule : public Rule {
     int warnAt_, errorAt_;
 public:
@@ -394,9 +394,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 11: Deep Nesting
-// =============================================================================
+
+
+
 class DeepNestingRule : public Rule {
     int maxDepth_;
 public:
@@ -432,9 +432,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 12: Large File
-// =============================================================================
+
+
+
 class LargeFileRule : public Rule {
     int warnLines_, errorLines_;
 public:
@@ -465,9 +465,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 13: Long Parameter List
-// =============================================================================
+
+
+
 class LongParameterListRule : public Rule {
     int maxParams_;
 public:
@@ -511,9 +511,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 14: Empty Catch Block
-// =============================================================================
+
+
+
 class EmptyCatchRule : public Rule {
 public:
     EmptyCatchRule()
@@ -550,9 +550,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 15: Global Variable
-// =============================================================================
+
+
+
 class GlobalVariableRule : public Rule {
 public:
     GlobalVariableRule()
@@ -594,9 +594,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 16: Raw Pointer
-// =============================================================================
+
+
+
 class RawPointerRule : public Rule {
 public:
     RawPointerRule()
@@ -629,9 +629,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 17: Unsafe C-Library Functions
-// =============================================================================
+
+
+
 class UnsafeFunctionRule : public Rule {
     static const std::unordered_map<std::string, std::string> kUnsafe;
 public:
@@ -673,9 +673,9 @@ const std::unordered_map<std::string, std::string> UnsafeFunctionRule::kUnsafe =
     {"rand",     "use <random> (std::mt19937) for quality randomness"},
 };
 
-// =============================================================================
-//  Rule 18: Hardcoded Credentials
-// =============================================================================
+
+
+
 class HardcodedCredentialRule : public Rule {
 public:
     HardcodedCredentialRule()
@@ -712,9 +712,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 19: Integer Narrowing Risk
-// =============================================================================
+
+
+
 class IntegerNarrowingRule : public Rule {
 public:
     IntegerNarrowingRule()
@@ -753,9 +753,9 @@ public:
     }
 };
 
-// =============================================================================
-//  Rule 20: Ignored Return Value
-// =============================================================================
+
+
+
 class IgnoredReturnValueRule : public Rule {
     static const std::unordered_set<std::string> kMustCheck;
 public:
@@ -794,21 +794,21 @@ const std::unordered_set<std::string> IgnoredReturnValueRule::kMustCheck = {
     "remove", "rename", "system", "chdir",
 };
 
-// =============================================================================
-//  Per-rule summary table
-//  Uses only the Violation getters that exist in your Violation.hpp:
-//    getRule()            -> shared_ptr<Rule>
-//    getFile()            -> shared_ptr<SourceFile>
-//    getLine()            -> int
-//    getColumn()          -> int
-//    getMessage()         -> string
-//    getSeverity()        -> SeverityLevel
-//    getSeverityString()  -> string
-//  And Rule getters:
-//    getId()              -> string
-//    getName()            -> string
-//    getCategory()        -> string
-// =============================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 static void printRuleSummaryTable(
     const std::vector<std::shared_ptr<Violation>>& violations)
 {
@@ -832,12 +832,12 @@ static void printRuleSummaryTable(
             s.maxSev = v->getSeverity();
     }
 
-    // Sort by count descending
+
     std::vector<std::pair<std::string, Stat>> rows(stats.begin(), stats.end());
     std::sort(rows.begin(), rows.end(),
               [](const auto& a, const auto& b){ return a.second.count > b.second.count; });
 
-    // Severity label from the enum (getSeverityString() is on Violation, not here)
+
     auto sevLabel = [](SeverityLevel s) -> std::string {
         switch (s) {
             case SeverityLevel::INFO:     return "INFO";
@@ -867,9 +867,9 @@ static void printRuleSummaryTable(
     std::cout << "└──────────────────────────────┴───────┴──────────┴─────────────┘\n";
 }
 
-// =============================================================================
-//  CLI
-// =============================================================================
+
+
+
 
 static void printUsage(const char* prog) {
     std::cout
@@ -887,9 +887,9 @@ static void printUsage(const char* prog) {
         << "  " << prog << " ./src --max-line=100 --no-cache\n";
 }
 
-// =============================================================================
-//  main
-// =============================================================================
+
+
+
 
 int main(int argc, char* argv[]) {
     if (argc < 2) { printUsage(argv[0]); return 1; }
@@ -954,10 +954,10 @@ int main(int argc, char* argv[]) {
         analyser->setCacheEnabled(useCache);
         analyser->setProfilingEnabled(profile);
 
-        // ── Register 20 rules ─────────────────────────────────────────────
+
         std::cout << "\nRegistering rules:\n";
 
-        // Style (9)
+
         analyser->registerRule(std::make_shared<LineLengthRule>(maxLineLen));
         std::cout << "  [STYLE]      line-length      – lines <= " << maxLineLen << " chars\n";
         analyser->registerRule(std::make_shared<TrailingWhitespaceRule>());
@@ -977,7 +977,7 @@ int main(int argc, char* argv[]) {
         analyser->registerRule(std::make_shared<HeaderGuardRule>());
         std::cout << "  [STYLE]      header-guard     – #pragma once / #ifndef\n";
 
-        // Complexity (7)
+
         analyser->registerRule(std::make_shared<FunctionComplexityRule>());
         std::cout << "  [COMPLEXITY] func-complexity  – cyclomatic > 10 (error > 20)\n";
         analyser->registerRule(std::make_shared<DeepNestingRule>());
@@ -993,7 +993,7 @@ int main(int argc, char* argv[]) {
         analyser->registerRule(std::make_shared<RawPointerRule>());
         std::cout << "  [COMPLEXITY] raw-ptr          – prefer smart pointers\n";
 
-        // Security (4)
+
         analyser->registerRule(std::make_shared<UnsafeFunctionRule>());
         std::cout << "  [SECURITY]   unsafe-func    - strcpy/gets/sprintf/etc.\n";
         analyser->registerRule(std::make_shared<HardcodedCredentialRule>());
@@ -1003,7 +1003,7 @@ int main(int argc, char* argv[]) {
         analyser->registerRule(std::make_shared<IgnoredReturnValueRule>());
         std::cout << "  [SECURITY]   ignored-retval  - discarded fopen/malloc/etc.\n";
 
-        // ── Run ───────────────────────────────────────────────────────────
+
         std::cout << "\nRunning analysis...\n";
         auto t0     = std::chrono::high_resolution_clock::now();
         auto report = analyser->runAnalysis();
@@ -1012,11 +1012,11 @@ int main(int argc, char* argv[]) {
 
         const auto& violations = report->getViolations();
 
-        // ── Verbose: one line per violation ───────────────────────────────
+
         if (verbose && !violations.empty()) {
             std::cout << "\n── Violations ──────────────────────────────────────────────\n";
             for (const auto& v : violations) {
-                // getFile() and getSeverityString() match your actual Violation.hpp
+
                 std::cout << "[" << std::left << std::setw(8) << v->getSeverityString() << "] "
                           << v->getFile()->getPath()
                           << ":" << v->getLine()
@@ -1026,11 +1026,11 @@ int main(int argc, char* argv[]) {
             }
         }
 
-        // ── Per-rule summary table ────────────────────────────────────────
+
         if (!violations.empty())
             printRuleSummaryTable(violations);
 
-        // ── Standard report output ────────────────────────────────────────
+
         std::cout << "\n" << report->getSummaryString();
         std::cout << "Analysis time : " << ms << " ms\n";
 

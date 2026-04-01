@@ -1,6 +1,10 @@
 #ifndef ANALYSISREPORT_HPP
 #define ANALYSISREPORT_HPP
 
+/**
+ * Analysis report data container and computed summary metrics.
+ */
+
 #include <string>
 #include <vector>
 #include <memory>
@@ -8,8 +12,11 @@
 #include "../violation/Violation.hpp"
 #include "../ProjectManager/Project.hpp"
 
-class Rule; // Forward declaration
+class Rule;
 
+/**
+ * Aggregate report statistics produced after analysis completes.
+ */
 struct ReportSummary {
     int totalViolations;
     int infoCount;
@@ -27,6 +34,9 @@ struct ReportSummary {
           analysisTimeMs(0) {}
 };
 
+/**
+ * Stores all violations and summary output for one analysis run.
+ */
 class AnalysisReport {
 private:
     std::shared_ptr<Project> project;
@@ -36,30 +46,93 @@ private:
     std::string generatedAt;
 
 public:
+    /**
+     * Construct report object.
+     * @param project Related project.
+     * @param reportId Unique report id.
+     */
     AnalysisReport(std::shared_ptr<Project> project, const std::string& reportId);
+
+    /**
+     * Destroy report object.
+     */
     ~AnalysisReport();
 
-    // Getters
+    /**
+     * Get associated project.
+     * @return Project pointer.
+     */
     std::shared_ptr<Project> getProject() const;
+
+    /**
+     * Get all violations.
+     * @return Immutable violation list.
+     */
     const std::vector<std::shared_ptr<Violation>>& getViolations() const;
+
+    /**
+     * Get computed summary.
+     * @return Immutable summary struct.
+     */
     const ReportSummary& getSummary() const;
+
+    /**
+     * Get report identifier.
+     * @return Report id string.
+     */
     std::string getReportId() const;
+
+    /**
+     * Get report generation timestamp.
+     * @return Timestamp string.
+     */
     std::string getGeneratedAt() const;
 
-    // Violation management
+    /**
+     * Add one violation.
+     * @param violation Violation object.
+     */
     void addViolation(std::shared_ptr<Violation> violation);
+
+    /**
+     * Get total violation count.
+     * @return Violation count.
+     */
     int getViolationCount() const;
+
+    /**
+     * Get violations by severity.
+     * @param severity Target severity.
+     * @return Matching violations.
+     */
     std::vector<std::shared_ptr<Violation>> getViolationsBySeverity(
         SeverityLevel severity) const;
+
+    /**
+     * Get violations by file path.
+     * @param filePath Target file path.
+     * @return Matching violations.
+     */
     std::vector<std::shared_ptr<Violation>> getViolationsByFile(
         const std::string& filePath) const;
 
-    // Summary generation
+    /**
+     * Generate summary fields.
+     * @param analysisTimeMs End-to-end wall clock time.
+     */
     void generateSummary(long analysisTimeMs);
+
+    /**
+     * Get formatted summary string.
+     * @return Summary text.
+     */
     std::string getSummaryString() const;
 
-    // Utility
+    /**
+     * Get formatted report description.
+     * @return String form.
+     */
     std::string toString() const;
 };
 
-#endif // ANALYSISREPORT_HPP
+#endif
