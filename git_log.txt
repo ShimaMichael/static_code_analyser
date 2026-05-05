@@ -1,0 +1,347 @@
+* commit 1d23e8ff939b1d47550ec019c44d6f4ca627d937
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Apr 2 07:56:45 2026 +0100
+| 
+|     feat(report): Added scripts to generate plots for final report, added doxygen config, UML diagram and catch.hpp
+| 
+* commit 5db518dc74f359851aec505184a26b4c54783e6a
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Apr 2 07:56:45 2026 +0100
+| 
+|     build(test): add unit test target and test build pipeline
+| 
+* commit 335366416c65990b967a17dc4a3eecdc8ece78f1
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Apr 2 07:56:45 2026 +0100
+| 
+|     test(source): add SourceFile loading tests
+| 
+* commit 1968e09ed9040e747b020c477bba0c2495b224c7
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Tue Feb 10 16:58:13 2026 +0000
+| 
+|     test(cache): add CacheManager store/retrieve tests
+| 
+* commit 1b039db2554e3df5990df9ea0266ea73001fd4b6
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Tue Feb 10 16:58:13 2026 +0000
+| 
+|     test(tokens): add Token behavior tests
+| 
+* commit 3dfc75058a42a5a5a9ff6544587070d0c85d854d
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Apr 2 10:56:45 2026 +0100
+| 
+|     test(analyser): add AnalysisContext construction tests
+| 
+* commit fe1d6c5b234e0277641464b401854942014c1fb7
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Apr 2 07:56:45 2026 +0100
+| 
+|     test(analyser): add ViolationSink dedup tests
+| 
+* commit f0a9fe45bd4b73af542134e11e76fa38d0cebb86
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Apr 1 23:56:45 2026 +0100
+| 
+|     test(ast): add AstIndex unit tests
+| 
+* commit 6e18be575143a2cee338b6dc43abbfe6aa316d44
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Apr 1 20:07:45 2026 +0100
+| 
+|     test: add Catch2 test entrypoint
+| 
+* commit 3d3bd1a31fc082bb3613636833f9caebe56617c8
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Apr 1 17:37:45 2026 +0100
+| 
+|     docs(style): apply block Doxygen comments to remaining modules and remove inline comments
+| 
+* commit 12cb6cccee8de34b2b831149c12ec9cb2c2feacc
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Apr 1 13:37:45 2026 +0100
+| 
+|     docs(style): switch core headers to block Doxygen comments and remove inline comments
+| 
+* commit 65ef024c8103921ffbebd71b354acb4bc2cde7cd
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Mon Mar 23 23:49:57 2026 +0000
+| 
+|     docs(api): convert core headers to Doxygen-style comments
+| 
+* commit 208fc7c5a9d59eed0d2fe1d9258d10b68246c2a3
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Mon Mar 23 23:49:57 2026 +0000
+| 
+|     chore(tooling): add speedup analysis script
+| 
+* commit 83f057b2980aa45d3bd1827cd2dd4c7768453fbb
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Mon Mar 23 19:49:57 2026 +0000
+| 
+|     chore(tooling): add report graph plotting script
+| 
+* commit 49db40ec7231b4f935c4110eb9e15d6b196b835b
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Mon Mar 23 18:49:57 2026 +0000
+| 
+|     feat(cli): add analyzer entrypoint and built-in rules
+| 
+* commit 2d6104fc75bf958a59fad3b0aefc62b7b441066a
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Mar 18 14:01:29 2026 +0000
+| 
+|     feat(report): implement JSON/text report output
+| 
+* commit 0a8da160e3d6d4355f5f2e68ed1dc696db95420f
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Mar 18 14:21:29 2026 +0000
+| 
+|     feat(report): add report manager interface
+| 
+* commit 45bfbf0f5a24ccf5bcd2af04a93f4e3e6b410e61
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Mar 18 14:11:29 2026 +0000
+| 
+|     feat(report): implement summary generation and line metrics
+| 
+* commit 5dcbf05ef104d6b4aabc6baa11f3f9a3b8e6dfb8
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Mar 12 09:52:03 2026 +0000
+| 
+|     feat(report): add analysis report summary model
+| 
+* commit 60bc943f1737fa4380e5957c90aba031ef136d61
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sat Mar 7 17:26:48 2026 +0000
+| 
+|     feat(threading): implement per-file analysis worker
+| 
+* commit 91bc35b470759e3f1631d1ffb2a0e2552b6d4aa4
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Mon Mar 2 12:34:16 2026 +0000
+| 
+|     feat(threading): add worker thread abstraction
+| 
+* commit f323a19d3df84f18316d556d6f1db3acd6fa9691
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Feb 26 19:18:27 2026 +0000
+| 
+|     feat(threading): implement worker queue scheduling
+| 
+* commit 07f2527174e7d40b8a65c42808c09c98ceb30fc9
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sun Feb 22 10:41:55 2026 +0000
+| 
+|     feat(threading): add thread pool interface
+| 
+* commit e9cdcdfd6f3cb6f8634b5d9a3ef42cf46eefeb4f
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Feb 18 15:07:02 2026 +0000
+| 
+|     feat(analyser): implement threaded analysis and profiling
+| 
+* commit 804af6ed4bb68a4a48c5b13116bc9ad0d21e84a8
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sat Feb 14 11:23:39 2026 +0000
+| 
+|     feat(analyser): add static analyser orchestration interface
+| 
+* commit 84ac0d7052e4934d8b66e3f40a5e3a94515355c4
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Tue Feb 10 16:58:13 2026 +0000
+| 
+|     feat(analyser): implement violation sink fingerprinting
+| 
+* commit a866055177dac2a125ad1e91a6177a75321e5bc3
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Mon Feb 2 09:15:28 2026 +0000
+| 
+|     feat(analyser): add deduplicating violation sink
+| 
+* commit 594c1bfdf232a8074430547afb1fb18d9504d88b
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Jan 29 17:35:41 2026 +0000
+| 
+|     feat(analyser): implement AST indexing
+| 
+* commit 06d1e23ebf63dc7a07f851676aa97362d32e073b
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sun Jan 25 11:50:07 2026 +0000
+| 
+|     feat(analyser): add AST index interface
+| 
+* commit 9c7e9779cece4167aac02b3d24564154dd1bf6cd
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Jan 22 14:06:53 2026 +0000
+| 
+|     feat(analyser): implement analysis context
+| 
+* commit cc7737ff435ce6b11a475cb67f08e5b6d1a08649
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Mon Jan 19 18:12:22 2026 +0000
+| 
+|     feat(analyser): add shared analysis context
+| 
+* commit c1b03edd365bad56187c7f01259cf04e5bb8ee1f
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Fri Jan 16 10:29:36 2026 +0000
+| 
+|     feat(config): implement config loading and access
+| 
+* commit aa5f4347be06b578795092181789ac117a0c8bea
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Tue Jan 13 15:44:11 2026 +0000
+| 
+|     feat(config): add config manager interface
+| 
+* commit 1def8f455c23e59eba6cc9696adace04d2874a67
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sat Jan 10 20:03:45 2026 +0000
+| 
+|     feat(cache): implement in-memory analysis cache
+| 
+* commit 0e97a0f90b38ef8b722434c0ca2281aaf2d34f86
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Jan 8 13:57:19 2026 +0000
+| 
+|     feat(cache): add cache manager interface
+| 
+* commit 8be7588a02f485f043942f3468026e6d3db6183c
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Tue Jan 6 09:38:52 2026 +0000
+| 
+|     feat(rule-manager): implement context-based rule execution
+| 
+* commit 3c50f1a6fa39ddbb5ccfd6b4dde6238bb80a7a03
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sun Jan 4 16:21:08 2026 +0000
+| 
+|     feat(rule-manager): add rule registration and execution API
+| 
+* commit 917e2f6860fef2baf0eab88327772a0ef7f11d10
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Fri Jan 2 11:47:33 2026 +0000
+| 
+|     feat(rule): implement rule metadata helpers
+| 
+* commit 7a4ac44b5708db1cc06a80e0763ee6b80a951f7e
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Mon Dec 29 14:09:47 2025 +0000
+| 
+|     feat(rule): add base rule contract
+| 
+* commit 33368d268d279fec04367d4a4095dad8cc16937f
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sat Dec 27 10:55:14 2025 +0000
+| 
+|     feat(ast-parser): implement lightweight parser
+| 
+* commit 3e68fb792661f450c4d885b77b326304b1cbd602
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Mon Dec 22 18:36:28 2025 +0000
+| 
+|     feat(ast-parser): add parser interface
+| 
+* commit 1970be76176e840a59eddae9cb82345e03808caa
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sat Dec 20 12:11:09 2025 +0000
+| 
+|     feat(ast): implement AST node tree operations
+| 
+* commit 97f400351abec78d9ad342275708f68fde9c7ccb
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Dec 18 15:22:44 2025 +0000
+| 
+|     feat(ast): add AST node interface
+| 
+* commit 7b16d48f56d8e5d1be784ae4a41c56d5d76f51ef
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Tue Dec 16 09:04:37 2025 +0000
+| 
+|     feat(tokeniser): implement C++ tokenization
+| 
+* commit faf8fa1ecf5d6a16291c59e92d3c338ce4215cd8
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sun Dec 14 17:58:02 2025 +0000
+| 
+|     feat(tokeniser): add tokenizer interface
+| 
+* commit 3a6202814041684abf92926e5067e28d9a024102
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sun Dec 14 17:58:02 2025 +0000
+| 
+|     feat(tokens): implement token utilities
+| 
+* commit 52a700487c97c85963d73bf087a21968f3f20c27
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Fri Dec 12 13:26:11 2025 +0000
+| 
+|     feat(tokens): add token model
+| 
+* commit 48b667534c6019c5dc6807d3b3396b515b3a8ab4
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Dec 10 19:45:50 2025 +0000
+| 
+|     feat(project-manager): implement source file discovery
+| 
+* commit 1e9531c3da81ea30a3e8d8b9c0eb5f86b2f39898
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Dec 10 19:45:50 2025 +0000
+| 
+|     feat(project-manager): add project discovery interface
+| 
+* commit 2c6b2b79c5dcd1c90b80bb07dab76371e1e14248
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Tue Dec 9 10:12:05 2025 +0000
+| 
+|     feat(project): implement project file registry
+| 
+* commit 59e6183b592ed792fb8c897ca2ef8d0acb9728ac
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sun Dec 7 16:33:41 2025 +0000
+| 
+|     feat(project): add project abstraction
+| 
+* commit 1176fd6272d3627a0e55248c117af57b743344ca
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Fri Dec 5 11:07:23 2025 +0000
+| 
+|     feat(violation): implement formatting and timestamps
+| 
+* commit 3e3b1a677954fe4b664c69f1881fe5fa4f5dc225
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Thu Dec 4 14:18:55 2025 +0000
+| 
+|     feat(violation): define violation model and severity
+| 
+* commit ef3573e92c411da647b86aaf3698554ee217f7d9
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Dec 3 09:42:10 2025 +0000
+| 
+|     feat(source): implement file loading and checksum
+| 
+* commit b5161c3acb684c31faca65f3d336a963f928ce56
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Dec 3 06:16:31 2025 +0000
+| 
+|     feat(source): add SourceFile interface
+| 
+* commit 5df48754467ac938eb5aeb886aee63a713b93552
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Wed Dec 3 01:22:31 2025 +0000
+| 
+|     build(make): add C++17 build pipeline
+| 
+* commit 4ab9433ddd4b6b07e1422ef99213df6e56509e69
+| Author: mmshimax <mmshimax@users.noreply.github.com>
+| Date:   Sun Nov 30 10:44:45 2025 +0000
+| 
+|     docs(readme): add project overview and usage
+| 
+* commit fb78a367c512f58774db222cc7c9572852f79b3b
+  Author: mmshimax <mmshimax@users.noreply.github.com>
+  Date:   Sun Nov 30 10:34:45 2025 +0000
+  
+      chore(repo): initialize repository and ignore generated artifacts

@@ -1,0 +1,16 @@
+./bin/static_analyzer /Users/shima/Downloads/test_repos --threads=4
+./bin/static_analyzer /Users/shima/Downloads/test_repos --threads=4
+./bin/static_analyzer /Users/shima/Downloads/test_repos --threads=4
+./bin/static_analyzer /Users/shima/Downloads/test_repos --threads=4
+./bin/static_analyzer /Users/shima/Downloads/test_repos --threads=4
+./bin/static_analyzer /Users/shima/Downloads/test_repos --threads=4
+./bin/static_analyzer /Users/shima/Downloads/test_repos --threads=4
+./bin/static_analyzer /Users/shima/Downloads/test_repos --thr
+
+./bin/static_analyzer /Users/shima/Downloads/test_repos/firmware/  
+
+./bin/static_analyzer /Users/shima/Downloads/test_repos/WSL/    
+
+./bin/static_analyzer /Users/shima/Downloads/test_repos/qBittorrent/ --no-cache
+
+./bin/static_analyzer /Users/shima/Downloads/test_repos/rule_validation --no-cache --verbose --profile
